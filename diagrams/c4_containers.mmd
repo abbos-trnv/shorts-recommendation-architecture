@@ -1,0 +1,26 @@
+flowchart LR
+ APP["Shorts Feed Client<br/>iOS / Android / Web"]
+ ORCH["Feed Orchestrator API<br/>service"]
+ RET["Candidate Retrieval<br/>service"]
+ FEAT["Feature Service<br/>online feature API"]
+ RANK["Online Ranker<br/>model-serving container"]
+ FILTER["Policy Filter<br/>service"]
+ CACHE[("Redis Online Cache<br/>candidates / features")]
+ REG[("Model Registry<br/>version + signature")]
+ BUS[["Event Bus<br/>impressions / interactions"]]
+ LAKE[("Data Lake + Offline Training<br/>evaluation / next model")]
+ APP -->|"next request"| ORCH
+ ORCH -->|"user + session context"| RET
+ RET -->|"eligible candidate IDs"| ORCH
+ ORCH -->|"candidate IDs + user/session"| FEAT
+ FEAT <-->|"read/write hot features"| CACHE
+ FEAT -->|"feature frame"| RANK
+ REG -->|"signed active model + metadata"| RANK
+ RANK -->|"scores + ranked IDs"| ORCH
+ ORCH -->|"ranked candidates"| FILTER
+ FILTER -->|"policy-safe next item"| APP
+ ORCH -->|"timeout/error"| CACHE
+ APP -->|"impression, skip, watch, controls"| BUS
+ ORCH -->|"served candidates / outcome IDs"| BUS
+ BUS -->|"append event stream"| LAKE
+ LAKE -->|"evaluated model artifact"| REG

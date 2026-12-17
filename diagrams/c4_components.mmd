@@ -1,0 +1,23 @@
+flowchart LR
+ subgraph R["Online Ranker — один контейнер"]
+  IN["Request Handler"]
+  VALID["Request & Schema Validator"]
+  LOADER["Model Loader<br/>resolve active version"]
+  ADAPTER["Feature Adapter<br/>map names / defaults / freshness"]
+  BATCH["Candidate Batch Builder<br/>user × session × video rows"]
+  PRED["Ranking Model<br/>score candidates"]
+  OUT["Output Validator<br/>finite / count / SLA"]
+  EMIT["Feedback Event Emitter"]
+  IN --> VALID --> ADAPTER --> BATCH --> PRED --> OUT
+  LOADER --> PRED
+  OUT -->|"ranked candidate IDs + scores"| RESP["Response to Feed Orchestrator"]
+  OUT --> EMIT
+ end
+ FS["Feature Service"]
+ MR["Model Registry"]
+ FB["Event Bus"]
+ FS -->|"feature values"| ADAPTER
+ MR -->|"active model + version + signature"| LOADER
+ EMIT -->|"served IDs, version, latency, errors"| FB
+ FB -->|"impressions and viewer outcomes"| TRAIN["Offline evaluation & training"]
+ TRAIN -->|"quality report / promote or rollback decision"| MR

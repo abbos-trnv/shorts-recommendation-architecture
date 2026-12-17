@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600" viewBox="0 0 1500 600">
+<rect width="100%" height="100%" fill="#f4f7fc"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker></defs>
+<text x="45" y="65" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#14253f">BPMN · следующий Short</text>
+<rect x="45.0" y="120" width="336.0" height="420" rx="18" fill="#ffffff" stroke="#cbdaf0" stroke-width="2"/>
+<text x="63.0" y="158" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#2563eb">ЗРИТЕЛЬ</text>
+<rect x="59.0" y="198" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="69.0" y="228" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Открыл ленту / свайп</text>
+<rect x="59.0" y="263" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="69.0" y="293" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Смотрит следующий Short</text>
+<rect x="59.0" y="328" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="69.0" y="358" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Свайп / controls</text>
+<path d="M 383.0 330 L 399.0 330" stroke="#2563eb" stroke-width="3" marker-end="url(#a)"/>
+<rect x="403.0" y="120" width="336.0" height="420" rx="18" fill="#ffffff" stroke="#cbdaf0" stroke-width="2"/>
+<text x="421.0" y="158" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#2563eb">YOUTUBE APP</text>
+<rect x="417.0" y="198" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="427.0" y="228" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Запросить подборку</text>
+<rect x="417.0" y="263" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="427.0" y="293" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Ответ ≤ 120 мс?</text>
+<rect x="417.0" y="328" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="427.0" y="358" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Score ≥ 0.05?</text>
+<rect x="417.0" y="393" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="427.0" y="423" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Показать заглушку</text>
+<path d="M 741.0 330 L 757.0 330" stroke="#2563eb" stroke-width="3" marker-end="url(#a)"/>
+<rect x="761.0" y="120" width="336.0" height="420" rx="18" fill="#ffffff" stroke="#cbdaf0" stroke-width="2"/>
+<text x="779.0" y="158" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#2563eb">RECOMMENDATION PLATFORM</text>
+<rect x="775.0" y="198" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="785.0" y="228" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Получить кандидатов</text>
+<rect x="775.0" y="263" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="785.0" y="293" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Собрать признаки</text>
+<rect x="775.0" y="328" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="785.0" y="358" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Online Ranker</text>
+<rect x="775.0" y="393" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="785.0" y="423" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Policy filter</text>
+<rect x="775.0" y="458" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="785.0" y="488" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Кэш / fallback</text>
+<path d="M 1099.0 330 L 1115.0 330" stroke="#2563eb" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1119.0" y="120" width="336.0" height="420" rx="18" fill="#ffffff" stroke="#cbdaf0" stroke-width="2"/>
+<text x="1137.0" y="158" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#2563eb">FEEDBACK &amp; ANALYTICS</text>
+<rect x="1133.0" y="198" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="1143.0" y="228" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Записать показ / реакцию</text>
+<rect x="1133.0" y="263" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="1143.0" y="293" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Offline оценка</text>
+<rect x="1133.0" y="328" width="308.0" height="48" rx="8" fill="#eff6ff"/>
+<text x="1143.0" y="358" font-family="Arial,sans-serif" font-size="17" fill="#14253f">Promote / rollback</text>
+</svg>

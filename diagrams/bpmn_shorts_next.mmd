@@ -1,0 +1,37 @@
+flowchart LR
+ subgraph V["Зритель"]
+  A((Открыл Shorts / свайпнул))
+  Z[Смотрит следующий Short]
+  R[Выбирает controls / свайпает]
+ end
+ subgraph APP["YouTube app"]
+  B[Запросить следующую подборку]
+  C{Есть ответ до 120 мс?}
+  D{Кандидаты прошли quality ≥ 0.05?}
+  E[Показать заглушку и повторить с backoff]
+ end
+ subgraph REC["Recommendation Platform — авторская реконструкция"]
+  F[Получить кандидатов]
+  G[Собрать признаки зрителя, сессии и видео]
+  H[Оценить кандидатов Online Ranker]
+  I[Применить policy filter]
+  J[Отдать ranked list]
+  K[Взять допустимый кэш / popular fallback]
+  L{Fallback доступен?}
+ end
+ subgraph FB["Feedback & Analytics"]
+  M[Записать impression и interaction]
+  N[Offline оценить качество версии]
+  O{Качество деградировало?}
+  P[Promote candidate или откатить версию]
+ end
+ A --> B --> F --> G --> H --> C
+ C -->|Да| D
+ C -->|Нет: timeout / unavailable| K --> L
+ L -->|Да| J
+ L -->|Нет| E
+ D -->|Да| I --> J --> Z
+ D -->|Нет| K
+ Z --> R --> M --> N --> O
+ O -->|Нет| B
+ O -->|Да| P --> B

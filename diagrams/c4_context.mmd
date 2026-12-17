@@ -1,0 +1,17 @@
+flowchart LR
+ V["Зритель<br/>человек"]
+ APP["YouTube app<br/>Shorts Feed"]
+ SYS["YouTube Shorts Recommendation<br/>Система выдачи следующего Short"]
+ CAT["Video Catalog & Eligibility<br/>внешняя система"]
+ HIST["Identity & Viewing History<br/>внешняя система"]
+ SAFE["Safety / Policy Service<br/>внешняя система"]
+ FB["Feedback Analytics & Model Training<br/>внешняя система"]
+ V -->|"свайп и controls"| APP
+ APP -->|"контекст сессии, запрос next"| SYS
+ SYS -->|"ранжированный список кандидатов"| APP
+ APP -->|"показанный Short"| V
+ SYS -->|"пул доступных видео"| CAT
+ SYS -->|"история и профильные сигналы"| HIST
+ SYS -->|"проверка допустимости"| SAFE
+ SYS -->|"события показов и реакций"| FB
+ FB -->|"оценённая / опубликованная версия модели"| SYS
